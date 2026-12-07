@@ -1,0 +1,100 @@
+{
+  "@@locale": "en",
+  "appTitle": "Match Scoreboard",
+  "settings": "Settings",
+  "display": "Appearance",
+  "language": "Language",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "settingsError": "Your preference could not be saved.",
+  "refereeDesk": "Referee desk",
+  "refereeIntro": "Sign in with the account assigned to this match.",
+  "openDesk": "Open demo controls",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "email": "Email",
+  "password": "Password",
+  "invalidEmail": "Enter a valid email address.",
+  "passwordRequired": "Enter your password.",
+  "noAssignment": "This account is signed in but has no referee assignment for this match.",
+  "spectator": "Spectator view",
+  "demo": "Demo match",
+  "connected": "Live connection",
+  "disconnected": "Offline · Showing the last available score",
+  "waitingForConnection": "Connecting to the scoreboard…",
+  "offlineDesk": "Connect to the scoreboard to submit changes.",
+  "home": "Home",
+  "away": "Away",
+  "scheduled": "Scheduled",
+  "firstHalf": "First half",
+  "halfTime": "Half-time",
+  "secondHalf": "Second half",
+  "finished": "Full-time",
+  "lastUpdated": "Last updated at {time}",
+  "@lastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "vs": "VS",
+  "scoreSummary": "{home} {homeGoals}, {away} {awayGoals}",
+  "@scoreSummary": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "homeGoals": {
+        "type": "int"
+      },
+      "away": {
+        "type": "String"
+      },
+      "awayGoals": {
+        "type": "int"
+      }
+    }
+  },
+  "missingMatch": "This match is not available yet.",
+  "retry": "Retry",
+  "loading": "Loading scoreboard",
+  "scoreControls": "Score controls",
+  "phaseControl": "Match phase",
+  "kickoff": "Start first half",
+  "interval": "Start half-time",
+  "resume": "Start second half",
+  "finalWhistle": "End match",
+  "confirmFinish": "End this match?",
+  "finishDetail": "The final score will be locked.",
+  "cancel": "Cancel",
+  "addGoal": "Add goal",
+  "removeGoal": "Correct −1",
+  "addFor": "Add goal for {team}",
+  "@addFor": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFor": "Remove goal for {team}",
+  "@removeFor": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedScore": "Goals can be edited during either half.",
+  "sendPending": "Waiting for confirmation…",
+  "openReferee": "Open referee desk",
+  "errOffline": "The scoreboard is offline. Check your connection.",
+  "errConflict": "The score changed. Review the latest score before trying again.",
+  "errForbidden": "This account cannot edit this match.",
+  "errInvalid": "This scoreboard action or match data is invalid.",
+  "errUnavailable": "The scoreboard is temporarily unavailable.",
+  "errCredentials": "Check the email and password and try again.",
+  "startupError": "Match Scoreboard could not start. Check the backend configuration and restart the app."
+}

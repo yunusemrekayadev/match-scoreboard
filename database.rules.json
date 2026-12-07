@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "matches": {
+      "$matchId": {
+        ".read": true,
+        "state": {
+          ".write": "auth != null && root.child('officials').child($matchId).child(auth.uid).val() === true && data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['phase', 'homeScore', 'awayScore', 'revision', 'updatedAt']) && newData.child('revision').isNumber() && newData.child('revision').val() === data.child('revision').val() + 1 && newData.child('updatedAt').val() === now && ((newData.child('homeScore').val() === data.child('homeScore').val() && newData.child('awayScore').val() === data.child('awayScore').val() && ((data.child('phase').val() === 'scheduled' && newData.child('phase').val() === 'firstHalf') || (data.child('phase').val() === 'firstHalf' && newData.child('phase').val() === 'halfTime') || (data.child('phase').val() === 'halfTime' && newData.child('phase').val() === 'secondHalf') || (data.child('phase').val() === 'secondHalf' && newData.child('phase').val() === 'finished'))) || (newData.child('phase').val() === data.child('phase').val() && (data.child('phase').val() === 'firstHalf' || data.child('phase').val() === 'secondHalf') && ((newData.child('homeScore').val() === data.child('homeScore').val() && (newData.child('awayScore').val() === data.child('awayScore').val() + 1 || newData.child('awayScore').val() === data.child('awayScore').val() - 1)) || (newData.child('awayScore').val() === data.child('awayScore').val() && (newData.child('homeScore').val() === data.child('homeScore').val() + 1 || newData.child('homeScore').val() === data.child('homeScore').val() - 1)))))",
+          "phase": {
+            ".validate": "newData.isString()"
+          },
+          "homeScore": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99 && newData.val() % 1 === 0"
+          },
+          "awayScore": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99 && newData.val() % 1 === 0"
+          },
+          "revision": {
+            ".validate": "newData.isNumber()"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "officials": {
+      "$matchId": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    }
+  }
+}
