@@ -6,9 +6,21 @@ Match Scoreboard gives amateur football spectators a live view of the score and 
 
 ## Screenshots
 
-| Spectator | Referee desk |
-| --- | --- |
-| <img src="docs/screenshots/spectator.png" alt="Spectator view showing the score and first-half status" width="300"> | <img src="docs/screenshots/referee-desk.png" alt="Referee desk showing the score and controls for both teams" width="300"> |
+All screenshots use the bundled demo match. They show both the light and dark themes in English and Turkish.
+
+### English
+
+| Spectator | Referee desk | Settings |
+| --- | --- | --- |
+| <img src="docs/screenshots/spectator.png" alt="Spectator view with the live scoreboard in the light theme" width="240"> | <img src="docs/screenshots/referee-desk.png" alt="Referee desk with score and phase controls in the light theme" width="240"> | <img src="docs/screenshots/settings.png" alt="Settings with appearance and language in the light theme" width="240"> |
+| <img src="docs/screenshots/spectator-dark.png" alt="Spectator view in the dark theme" width="240"> | <img src="docs/screenshots/referee-desk-dark.png" alt="Referee desk in the dark theme" width="240"> | <img src="docs/screenshots/settings-dark.png" alt="Settings in the dark theme" width="240"> |
+
+### Türkçe
+
+| İzleyici görünümü | Hakem masası | Ayarlar |
+| --- | --- | --- |
+| <img src="docs/screenshots/spectator-tr.png" alt="Turkish spectator view in the light theme" width="240"> | <img src="docs/screenshots/referee-desk-tr.png" alt="Turkish referee desk in the light theme" width="240"> | <img src="docs/screenshots/settings-tr.png" alt="Turkish settings in the light theme" width="240"> |
+| <img src="docs/screenshots/spectator-tr-dark.png" alt="Turkish spectator view in the dark theme" width="240"> | <img src="docs/screenshots/referee-desk-tr-dark.png" alt="Turkish referee desk in the dark theme" width="240"> | <img src="docs/screenshots/settings-tr-dark.png" alt="Turkish settings in the dark theme" width="240"> |
 
 ## Features
 
@@ -19,11 +31,32 @@ Match Scoreboard gives amateur football spectators a live view of the score and 
 - Switch between English and Turkish, with Light, Dark, and System appearance.
 - Try both views with fictional teams in the included demo. The demo starts at 1–0 in the first half.
 
+## Design and theming
+
+The interface uses Material 3 with a floodlit-pitch look. Both themes are defined in `lib/core/theme.dart`.
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| Primary | `#047857` emerald | `#34D399` mint | Main actions, progress, and focus states |
+| Accent | `#D9F99D` volt | `#D9F99D` volt | Phase chip on the scoreboard, logo mark, and tonal buttons |
+| Board gradient | `#047857` → `#022C22` | `#065F46` → `#011A14` | Scoreboard hero and settings banner |
+| Surface | `#F6F8F5` | `#0B1411` | Page background |
+
+- **`ScoreboardPalette` theme extension.** Holds the colors that `ColorScheme` does not cover. These are phase tones for live (red), half-time (amber), scheduled (sky), and full-time (slate), plus a warning tone and the scoreboard gradient. Widgets read it through `context.palette`, and it interpolates when the theme changes.
+- **Scoreboard hero.** A gradient card with faint pitch markings, team crests built from initials, a `LIVE` badge during either half, and tabular score figures.
+- **Shared widgets.** `lib/features/scoreboard/presentation/scoreboard_widgets.dart` holds `LogoMark`, `TeamCrest`, `PhaseChip`, `LiveBadge`, `StatusPill`, `SectionCard`, and `FeedbackBanner`.
+- **Referee desk.** Groups the controls into cards for scores, match phase (with a five-step progress bar), and the referee session. On screens 840 dp or wider, the scoreboard and controls sit side by side.
+- **Appearance.** Choose Light, Dark, or System in Settings. The choice is saved with `SharedPreferencesAsync`.
+
+## Localization
+
+Strings live in `lib/l10n/app_en.arb` and `lib/l10n/app_tr.arb`. Flutter generates `AppLocalizations` from them during `flutter pub get` (`generate: true`). To add a string, add the key to both ARB files and run `flutter gen-l10n`. The generated files are ignored by Git.
+
 ## Technology choices
 
 | Technology | Reason |
 | --- | --- |
-| Flutter and Material 3 | Provide responsive score and control layouts, labeled score actions, and screen-reader announcements. |
+| Flutter and Material 3 | Provide responsive score and control layouts, a themed light and dark palette, labeled score actions, and screen-reader announcements. |
 | Riverpod | Inject the demo or Firebase repository and expose match, connection, and referee access as typed streams. |
 | Firebase Realtime Database | Subscribe to a match path and apply referee updates as transactions. |
 | Firebase Auth | Authenticate referees and store session credentials through the platform SDK. |

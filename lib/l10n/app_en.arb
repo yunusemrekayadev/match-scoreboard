@@ -96,5 +96,23 @@
   "errInvalid": "This scoreboard action or match data is invalid.",
   "errUnavailable": "The scoreboard is temporarily unavailable.",
   "errCredentials": "Check the email and password and try again.",
-  "startupError": "Match Scoreboard could not start. Check the backend configuration and restart the app."
+  "startupError": "Match Scoreboard could not start. Check the backend configuration and restart the app.",
+  "spectatorHint": "Follow the live score and match phase.",
+  "refereeCardHint": "Assigned officials record goals and move the match through each half.",
+  "refereeDeskHint": "Record goals and control the match phase.",
+  "live": "LIVE",
+  "refereeSession": "Referee session",
+  "phaseProgress": "Step {step} of {total}",
+  "@phaseProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "appearanceHint": "Choose a light or dark scoreboard, or follow the system.",
+  "languageHint": "Labels and match phases use this language."
 }

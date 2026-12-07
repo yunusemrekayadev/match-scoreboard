@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
 import 'board_labels.dart';
 import 'referee_panel.dart';
 import 'score_card.dart';
 import 'scoreboard_providers.dart';
+import 'scoreboard_widgets.dart';
 
 class ScoreboardPage extends ConsumerWidget {
   const ScoreboardPage({this.refereeDesk = false, super.key});
@@ -16,84 +18,116 @@ class ScoreboardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final text = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final palette = context.palette;
     final board = ref.watch(boardProvider);
     final connection = ref.watch(connectionProvider);
     final demo = ref.watch(repositoryProvider).isDemo;
+    final online = connection.asData?.value;
+
+    final status = Semantics(
+      liveRegion: true,
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: StatusPill(
+          icon: demo
+              ? Icons.science_outlined
+              : online == true
+              ? Icons.wifi
+              : Icons.wifi_off,
+          tone: demo
+              ? palette.scheduled
+              : online == true
+              ? Tone(
+                  theme.colorScheme.primary,
+                  theme.colorScheme.primaryContainer,
+                  theme.colorScheme.onPrimaryContainer,
+                )
+              : palette.warning,
+          label: demo
+              ? text.demo
+              : switch (online) {
+                  true => text.connected,
+                  false when board.asData?.value != null => text.disconnected,
+                  _ => text.waitingForConnection,
+                },
+        ),
+      ),
+    );
+
     final card = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!refereeDesk)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: Text(
-              text.spectator,
-              style: Theme.of(context).textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800),
-            ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (!refereeDesk)
+                Text(text.spectator, style: theme.textTheme.headlineSmall),
+              Text(
+                refereeDesk ? text.refereeDeskHint : text.spectatorHint,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
           ),
+        ),
         board.when(
           loading: () => Semantics(
             label: text.loading,
             child: const LinearProgressIndicator(),
           ),
-          error: (error, _) => Column(
-            children: [
-              Text(issueLabel(text, issueOf(error))),
-              TextButton(
-                onPressed: () => ref.invalidate(boardProvider),
-                child: Text(text.retry),
+          error: (error, _) => Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  FeedbackBanner(message: issueLabel(text, issueOf(error))),
+                  TextButton.icon(
+                    onPressed: () => ref.invalidate(boardProvider),
+                    icon: const Icon(Icons.refresh),
+                    label: Text(text.retry),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
           data: (value) => value == null
-              ? Text(
-                  connection.asData?.value == false
+              ? FeedbackBanner(
+                  message: online == false
                       ? text.waitingForConnection
                       : text.missingMatch,
                 )
               : ScoreCard(board: value),
         ),
-        const SizedBox(height: 12),
-        Semantics(
-          liveRegion: true,
-          child: Wrap(
-            spacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Icon(
-                demo
-                    ? Icons.science_outlined
-                    : connection.asData?.value == true
-                    ? Icons.wifi
-                    : Icons.wifi_off,
-                size: 18,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              Text(
-                demo
-                    ? text.demo
-                    : switch (connection.asData?.value) {
-                        true => text.connected,
-                        false when board.asData?.value != null =>
-                          text.disconnected,
-                        _ => text.waitingForConnection,
-                      },
-              ),
-            ],
-          ),
-        ),
+        const SizedBox(height: 14),
+        status,
       ],
     );
     final controls = RefereePanel(board: board.asData?.value);
     return Scaffold(
       appBar: AppBar(
-        title: Text(refereeDesk ? text.refereeDesk : text.appTitle),
+        titleSpacing: refereeDesk ? 0 : 20,
+        title: Row(
+          children: [
+            if (!refereeDesk) ...[const LogoMark(), const SizedBox(width: 12)],
+            Flexible(
+              child: Text(
+                refereeDesk ? text.refereeDesk : text.appTitle,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
             tooltip: text.settings,
             onPressed: () => context.push('/settings'),
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(Icons.tune),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
@@ -103,7 +137,7 @@ class ScoreboardPage extends ConsumerWidget {
             constraints: BoxConstraints(maxWidth: refereeDesk ? 1050 : 660),
             child: LayoutBuilder(
               builder: (context, constraints) => SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
                 child: refereeDesk && constraints.maxWidth >= 840
                     ? Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,21 +151,33 @@ class ScoreboardPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           card,
-                          const SizedBox(height: 26),
-                          if (refereeDesk)
-                            controls
-                          else
-                            OutlinedButton.icon(
-                              onPressed: () => context.push('/referee'),
-                              icon: const Icon(Icons.sports),
-                              label: Text(text.openReferee),
-                            ),
+                          const SizedBox(height: 24),
+                          if (refereeDesk) controls else const _RefereeInvite(),
                         ],
                       ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _RefereeInvite extends StatelessWidget {
+  const _RefereeInvite();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = AppLocalizations.of(context)!;
+    return SectionCard(
+      icon: Icons.sports,
+      title: text.refereeDesk,
+      subtitle: text.refereeCardHint,
+      child: FilledButton.tonalIcon(
+        onPressed: () => context.push('/referee'),
+        icon: const Icon(Icons.arrow_forward),
+        label: Text(text.openReferee),
       ),
     );
   }

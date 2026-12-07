@@ -59,5 +59,13 @@
   "errInvalid": "Bu skor panosu işlemi veya maç verisi geçersiz.",
   "errUnavailable": "Skor panosu geçici olarak kullanılamıyor.",
   "errCredentials": "E-posta ve parolayı kontrol edip yeniden deneyin.",
-  "startupError": "Maç Panosu başlatılamadı. Sunucu ayarlarını kontrol edip uygulamayı yeniden başlatın."
+  "startupError": "Maç Panosu başlatılamadı. Sunucu ayarlarını kontrol edip uygulamayı yeniden başlatın.",
+  "spectatorHint": "Canlı skoru ve maç aşamasını takip edin.",
+  "refereeCardHint": "Atanmış hakemler golleri kaydeder ve maçı yarılar boyunca ilerletir.",
+  "refereeDeskHint": "Golleri kaydedin ve maç aşamasını yönetin.",
+  "live": "CANLI",
+  "refereeSession": "Hakem oturumu",
+  "phaseProgress": "Adım {step}/{total}",
+  "appearanceHint": "Açık ya da koyu pano seçin veya sistemi izleyin.",
+  "languageHint": "Etiketler ve maç aşamaları bu dilde gösterilir."
 }
